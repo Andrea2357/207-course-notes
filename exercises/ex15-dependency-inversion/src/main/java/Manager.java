@@ -26,29 +26,30 @@
  * <p>Relevant reading: 9.2.5. DIP (see the "Example: managers and workers"
  * section, which this exercise is based on).
  */
+
 public class Manager {
 
-  // TODO: the type of this field is the problem — it names a concrete class
-  //       rather than the abstraction. Change it to IWorker.
-  private Worker worker;
+  // Depend on the IWorker abstraction, not a concrete Worker.
+  private IWorker worker;
 
   /**
-   * Sets the worker that this manager manages.
+   * Stores the worker passed to the manager.
    *
    * @param worker the worker to manage
    */
   public void setWorker(IWorker worker) {
-    // TODO: store the worker that was passed in, instead of ignoring it and
-    //       hard-coding a new Worker.
-    this.worker = new Worker();
+    // Save the actual object passed by the caller.
+    this.worker = worker;
   }
 
   /**
-   * Manages the current worker by telling them to do their work.
+   * Delegates work to the currently assigned worker.
    *
-   * @return a description of the work that was done
+   * @return a description of the completed work
    */
   public String manage() {
+    // Runtime dispatch calls the actual worker's work().
     return worker.work();
   }
 }
+
